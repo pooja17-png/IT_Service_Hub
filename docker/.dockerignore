@@ -1,0 +1,10 @@
+# Applies when the build context is the repo root.
+**/node_modules
+**/dist
+**/.venv
+**/__pycache__
+**/.vite
+**/.git
+**/.env
+**/.env.*
+!**/.env.example

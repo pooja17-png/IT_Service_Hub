@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" class="antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="IT Service Hub — the enterprise AI-powered IT self-service platform."
+    />
+    <title>IT Service Hub</title>
+    <!--
+      Typography — Plus Jakarta Sans (UI/headings) + JetBrains Mono (code).
+      Preconnect for fast, render-blocking-minimal font loading; `display=swap`
+      keeps text visible during load. Weights chosen to support the full
+      hierarchy (400 body → 800 confident hero headline).
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <!--
+      Prevent theme flash-of-incorrect-color (FOIT/FART): resolve the theme
+      before first paint. Runs inline and synchronously by design.
+    -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('ish-theme');
+          var system = window.matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light';
+          var theme = stored === 'light' || stored === 'dark' ? stored : system;
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+          document.documentElement.style.colorScheme = theme;
+        } catch (e) {
+          /* no-op: fall back to CSS default */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

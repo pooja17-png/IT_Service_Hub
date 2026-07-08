@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# --- Environment files ------------------------------------------------------
+# COMMIT: .env.example and the non-secret per-environment files
+#         (.env.development / .env.staging / .env.production). Those carry only
+#         non-secret defaults; real secrets are injected at deploy time.
+# IGNORE: the active .env and local overrides (may hold real values).
+.env
+.env.local
+.env.*.local
+
+# Test / tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Runtime artifacts (local storage, logs, SQLite dev/test databases)
+var/
+*.db
+*.sqlite
+*.sqlite3

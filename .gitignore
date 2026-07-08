@@ -1,0 +1,53 @@
+# =============================================================================
+# IT Service Hub — monorepo root .gitignore
+# Package-specific ignores also live in frontend/.gitignore and backend/.gitignore.
+# =============================================================================
+
+# --- Logs -------------------------------------------------------------------
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Node / frontend --------------------------------------------------------
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+
+# --- Python / backend -------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Environment / secrets — never commit real values -----------------------
+# The active .env and any *.local files may hold real secrets -> never commit.
+# Non-secret per-environment templates (.env.example / .env.development /
+# .env.staging / .env.production) ARE committed and are managed by the
+# frontend/ and backend/ .gitignore files.
+.env
+.env.local
+.env.*.local
+*.local
+
+# --- Editor / OS ------------------------------------------------------------
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

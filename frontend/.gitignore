@@ -1,0 +1,18 @@
+# Frontend package-specific ignores (root .gitignore also applies).
+
+# Dependencies / build output
+node_modules/
+dist/
+dist-ssr/
+.vite/
+
+# --- Environment files ------------------------------------------------------
+# COMMIT: .env.example and the non-secret per-mode files
+#         (.env.development / .env.staging / .env.production).
+# IGNORE: local overrides and any *.local secret files.
+.env.local
+.env.*.local
+*.local
+
+# Logs
+*.log
